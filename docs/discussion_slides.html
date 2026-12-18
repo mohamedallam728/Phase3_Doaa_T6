@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Campus Parking - Discussion Study Slides</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1b1b1f; font-size: 13.2px; line-height: 1.42;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.42in 0.55in 0.36in; page-break-after: always; position: relative;
+    display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+  .slide:last-child { page-break-after: auto; }
+  .top { display: flex; align-items: baseline; gap: 14px; border-bottom: 3px solid #f5b83d; padding-bottom: 9px; margin-bottom: 13px; }
+  .top h1 { font-size: 25px; margin: 0; letter-spacing: -0.01em; }
+  .pts { background: #111114; color: #f5b83d; font-weight: 700; font-size: 12.5px; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
+  .top .num { margin-left: auto; color: #8a8a93; font-size: 12px; }
+  h2 { font-size: 14.5px; margin: 0 0 6px; color: #8a5a00; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin: 0 0 7px; }
+  ul { margin: 0; padding-left: 17px; }
+  li { margin-bottom: 4px; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.93em; background: #f3f1ea; padding: 1px 4px; border-radius: 3px; }
+  .cols { display: grid; gap: 18px; flex: 1; min-height: 0; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .c64 { grid-template-columns: 1.45fr 1fr; } .c46 { grid-template-columns: 1fr 1.35fr; }
+  .box { border: 1px solid #dddbd2; border-radius: 9px; padding: 11px 13px; background: #fcfbf7; }
+  .box + .box { margin-top: 11px; }
+  .say { border-left: 4px solid #f5b83d; background: #fff7e2; padding: 8px 12px; border-radius: 0 8px 8px 0; margin-top: 10px; }
+  .say b:first-child { color: #8a5a00; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.4px; }
+  th { text-align: left; background: #111114; color: #fff; padding: 5px 8px; font-weight: 600; }
+  td { padding: 4.5px 8px; border-bottom: 1px solid #e6e3d9; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf8f2; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 4px 0 2px; }
+  .flow div { flex: 1; border: 1.5px solid #111114; border-radius: 8px; padding: 7px 9px; background: #fff; font-size: 12.2px; }
+  .flow div b { display: block; font-size: 13px; }
+  .flow span { align-self: center; font-size: 17px; color: #8a5a00; font-weight: 700; }
+  .tree { font-family: Consolas, monospace; font-size: 12.3px; line-height: 1.38; white-space: pre; background: #111114; color: #f1efe7;
+    padding: 10px 13px; border-radius: 8px; margin: 0; }
+  .tree i { color: #f5b83d; font-style: normal; }
+  .big { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 11px; }
+  .kpi { border: 1px solid #dddbd2; border-radius: 9px; padding: 9px 12px; background: #fcfbf7; }
+  .kpi small { display: block; color: #62626b; font-size: 11.8px; margin-top: 3px; }
+  .tight { font-size: 12.3px; line-height: 1.36; padding-top: 0.36in; }
+  .tight .box { padding: 9px 12px; } .tight li { margin-bottom: 2.5px; }
+  .q { margin-bottom: 4px; } .q b { color: #111114; }
+  .foot { margin-top: 8px; color: #8a8a93; font-size: 11px; display: flex; justify-content: space-between; }
+  .title-slide { background: #0b0b0d; color: #f1efe7; justify-content: center; }
+  .title-slide h1 { font-size: 46px; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .title-slide h1 em { color: #f5b83d; font-style: normal; }
+  .title-slide p { font-size: 17px; color: #b8b6ad; max-width: 9in; }
+  .rubric { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 26px; }
+  .rubric div { border: 1px solid #3a3a42; border-radius: 10px; padding: 12px; background: #15151a; }
+  .rubric b { display: block; color: #f5b83d; font-size: 22px; }
+  .rubric span { display: block; font-size: 13px; color: #f1efe7; font-weight: 600; margin: 2px 0 4px; }
+  .rubric small { color: #a3a199; font-size: 11.6px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <h1>Smart Campus Parking &amp; <em>Permit Management</em></h1>
+  <p>Phase 3 prototype &middot; Python, MVC, no third-party packages to run. Study sheet for the discussion: one slide per grading item, with the exact file to open and the sentence to say.</p>
+  <div class="rubric">
+    <div><b>20</b><span>OO architecture (MVC)</span><small>Slides 2-3: layers, the 20 classes of Section 11, the four OOP principles</small></div>
+    <div><b>15</b><span>Core features</span><small>Slide 4: accounts, permits, spaces, violations and fines</small></div>
+    <div><b>5</b><span>Data management</span><small>Slide 5: dataclasses, repositories, one JSON file</small></div>
+    <div><b>+10</b><span>Testing</span><small>Slide 6: manual script and 51 automated pytest tests</small></div>
+    <div><b>10</b><span>Code quality</span><small>Slide 7: readability, plus likely questions and the demo order</small></div>
+  </div>
+  <p style="margin-top:26px;font-size:14px">Run it: <code style="background:#23232a;color:#f5b83d">python -m campus_parking</code> (CLI) &middot; <code style="background:#23232a;color:#f5b83d">python -m campus_parking.web</code> or double-click <b>START WEBSITE.bat</b> / <b>START DEMO.bat</b> (website, English and Arabic) &middot; <code style="background:#23232a;color:#f5b83d">pytest</code> (tests)</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="top"><h1>MVC: who does what</h1><span class="pts">OO Architecture &middot; 20 pts</span><span class="num">2 / 7</span></div>
+  <div class="cols c64">
+    <div>
+      <table>
+        <tr><th>Layer</th><th>Where</th><th>Its only job</th></tr>
+        <tr><td><b>Model</b></td><td><code>models/</code>, <code>rules.py</code></td><td>The entities and the rules that belong to one entity. A <code>Permit</code> knows its own state changes, a <code>ParkingZone</code> knows if it is full, a <code>Fine</code> knows if it can be paid.</td></tr>
+        <tr><td><b>Controller</b></td><td><code>controllers/</code></td><td>One class per feature. Checks the role permission, calls the models, saves, sends notifications. No printing, no HTML.</td></tr>
+        <tr><td><b>View</b></td><td><code>views/console.py</code>, <code>cli.py</code><br><code>web/</code></td><td>Input and output only. Two views use the <i>same</i> controllers: the console menus and the website (<code>web/api.py</code> turns an HTTP request into a controller call).</td></tr>
+        <tr><td><b>Persistence</b></td><td><code>persistence.py</code></td><td><code>Repository[T]</code> per entity and a <code>Database</code> that saves everything to one JSON file.</td></tr>
+      </table>
+      <h2 style="margin-top:13px">One request through the layers: a car arrives at Gate 1</h2>
+      <div class="flow">
+        <div><b>View</b>Gate simulator sends plate <code>ABC 1234</code>, gate <code>G1</code></div><span>&rarr;</span>
+        <div><b>Controller</b><code>AccessController.process_entry()</code> finds the vehicle, its permit and the zone</div><span>&rarr;</span>
+        <div><b>Model</b><code>Permit</code> active? <code>ParkingZone.is_full</code>? then <code>zone.enter()</code>, <code>vehicle.park()</code></div><span>&rarr;</span>
+        <div><b>Persistence</b><code>AccessLog</code> added, <code>Database.commit()</code> writes the JSON file</div>
+      </div>
+      <div class="say"><b>Say:</b> "The view never decides anything and the model never prints anything. That is why we could add a whole website as a second view without changing one business rule."</div>
+    </div>
+    <div>
+      <div class="box">
+        <h2>Section 11 class diagram &rarr; code</h2>
+        <p>All <b>20 classes</b> of the Phase 2 diagram exist with the same names:</p>
+        <ul>
+          <li><b>Users (7):</b> <code>User</code>, <code>UniversityMember</code>, <code>Student</code>, <code>FacultyStaff</code>, <code>SecurityOfficer</code>, <code>ParkingAdmin</code>, <code>ITAdmin</code></li>
+          <li><b>Parking (7):</b> <code>Vehicle</code>, <code>Permit</code>, <code>VisitorPass</code>, <code>ParkingZone</code>, <code>Gate</code>, <code>AccessLog</code>, <code>NotificationService</code></li>
+          <li><b>Enforcement and money (6):</b> <code>Violation</code>, <code>Fine</code>, <code>Appeal</code>, <code>Payment</code>, <code>PaymentGateway</code>, <code>InstaPayGateway</code></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>What changed from the diagram, and why</h2>
+        <ul>
+          <li>In the diagram, operations such as <code>registerVehicle</code> or <code>processEntry</code> sat on the domain classes. With MVC the <b>use-case flow moved to controllers</b>; the entity kept only its own state rules.</li>
+          <li>A <code>Clock</code> class was added so tests can move time (expiry, 14-day due date, 15-minute lock).</li>
+          <li><code>Application</code> (in <code>controllers/__init__.py</code>) creates every controller and hands each one the database, the clock and the notifier.</li>
+        </ul>
+        <p style="margin:6px 0 0">Full mapping table: <code>docs/REFINED_DESIGN.md</code>, section 5.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="top"><h1>The four OOP principles, each with real code</h1><span class="pts">OO Architecture &middot; 20 pts</span><span class="num">3 / 7</span></div>
+  <div class="cols c46">
+    <div>
+<pre class="tree"><i>User</i> (abstract)            models/users.py
+ ├─ <i>UniversityMember</i> (abstract)
+ │    ├─ Student
+ │    └─ FacultyStaff
+ ├─ SecurityOfficer
+ ├─ ParkingAdmin
+ └─ ITAdmin
+
+<i>PaymentGateway</i> (abstract)  models/payment.py
+ └─ InstaPayGateway
+
+<i>ParkingError</i>               exceptions.py
+ ├─ ValidationError, NotFoundError
+ ├─ AuthenticationError ─ AccountLockedError
+ ├─ AccessDeniedError
+ └─ BusinessRuleError ─ ZoneFullError</pre>
+      <div class="box" style="margin-top:11px">
+        <h2>SOLID in one line each</h2>
+        <ul>
+          <li><b>S:</b> one controller per feature; <code>rules.py</code> only holds the business constants.</li>
+          <li><b>O:</b> new payment method = new <code>PaymentGateway</code> subclass, nothing else changes.</li>
+          <li><b>L:</b> any <code>User</code> subclass works wherever a <code>User</code> is expected.</li>
+          <li><b>I:</b> small interfaces: <code>PaymentGateway</code> and <code>Clock</code> have one method each.</li>
+          <li><b>D:</b> controllers receive the gateway, clock and database through the constructor.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:17%">Principle</th><th>Where to point in the code</th></tr>
+        <tr><td><b>Encapsulation</b></td><td>State changes only through methods that refuse illegal moves: <code>Permit.approve()</code> / <code>suspend()</code>, <code>Fine.begin_payment()</code> / <code>mark_paid()</code> / <code>waive()</code>, <code>ParkingZone.enter()</code> / <code>leave()</code> (raises <code>ZoneFullError</code>), <code>VisitorPass.use()</code>. The password is never stored: <code>User.set_password()</code> keeps a salted PBKDF2 hash and <code>authenticate()</code> counts wrong attempts and locks the account.</td></tr>
+        <tr><td><b>Inheritance</b></td><td><code>Student</code> and <code>FacultyStaff</code> inherit from <code>UniversityMember</code>, which inherits from <code>User</code>. They reuse <code>authenticate()</code>, <code>can()</code>, the lock-out logic and the member permissions, and add only their own field (<code>academic_year</code>, <code>department</code>).</td></tr>
+        <tr><td><b>Polymorphism</b></td><td>Every user class overrides the <code>permissions</code> property. Controllers call <code>self.require(user, Permission.X)</code> &rarr; <code>user.can(...)</code> and never ask "is this a Student?". Same idea for payment: <code>PaymentController</code> calls <code>gateway.process_payment()</code> without knowing which provider answers.</td></tr>
+        <tr><td><b>Abstraction</b></td><td><code>User</code> and <code>PaymentGateway</code> are abstract classes (<code>ABC</code> + <code>@abstractmethod</code>): you cannot create a plain <code>User</code>. The rest of the system depends on these abstractions, not on the concrete classes.</td></tr>
+      </table>
+      <div class="say"><b>If asked "show me polymorphism":</b> open <code>models/users.py</code>, show <code>permissions</code> in <code>SecurityOfficer</code>, <code>ParkingAdmin</code> and <code>ITAdmin</code>, then <code>BaseController.require()</code> in <code>controllers/base.py</code>. One call, a different answer per class. Test <b>AT-11.1</b> proves it, and <b>AT-7.2</b> shows a non-IT user cannot open a gate.</div>
+      <div class="say"><b>If asked "why abstract and not just a role field?":</b> "A new role is a new subclass with its own permission set. No existing <code>if role == ...</code> chain has to be edited. That is the Open/Closed principle."</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="top"><h1>Core features: requirement &rarr; code &rarr; rule &rarr; test</h1><span class="pts">Core Feature Execution &middot; 15 pts</span><span class="num">4 / 7</span></div>
+  <table>
+    <tr><th style="width:15%">Rubric item</th><th style="width:25%">What the system does</th><th style="width:27%">Code that does it</th><th style="width:20%">Business rule enforced</th><th>Tests</th></tr>
+    <tr><td><b>User account operations</b></td><td>Sign in, five roles, each role sees only its own actions. Register up to two vehicles.</td><td><code>AuthController.login()</code>, <code>User.authenticate()</code>, <code>VehicleController.register_vehicle()</code></td><td>5 wrong passwords lock the account for 15 minutes. Max 2 vehicles per member, a plate belongs to one member (BR1).</td><td>AT-1.1 to 1.3, AT-11.1, AT-11.2</td></tr>
+    <tr><td><b>Permit processing</b></td><td>Member requests a permit for a zone. Parking admin approves or rejects with a reason. Member is notified.</td><td><code>PermitController.request_permit()</code>, <code>approve()</code>, <code>reject()</code>; state inside <code>Permit</code></td><td>Zone must accept the permit type. Blocked with 3 or more overdue fines. Valid until the end of the semester.</td><td>AT-8.1 to 8.3</td></tr>
+    <tr><td><b>Space allocation and status checks</b></td><td>Gate reads the plate and decides in under 2 s. Occupancy changes on entry and exit. A free bay is reserved and the driver is guided to it. Live availability and admin dashboard.</td><td><code>AccessController.process_entry()</code>, <code>process_exit()</code>, <code>guidance()</code>; <code>ParkingZone.enter()</code>, <code>leave()</code>, <code>assign_spot()</code>; <code>ZoneController.availability()</code></td><td>Denied when: unknown plate, already inside, permit suspended or expired, wrong zone type, zone full. Every decision is written to <code>AccessLog</code>.</td><td>AT-2.1, 2.2, AT-3.1 to 3.4, AT-9.1 + extra tests (double entry, bay guidance)</td></tr>
+    <tr><td><b>Violation and fine processing</b></td><td>Officer logs a violation with a photo. A fine is issued to the owner. Member pays online or appeals. Admin decides the appeal.</td><td><code>ViolationController.log_violation()</code>, <code>submit_appeal()</code>, <code>decide_appeal()</code>; <code>PaymentController.pay_fine()</code>; <code>EnforcementController</code></td><td>Photo is mandatory. Repeat in the same semester costs 1.5x then 2x (BR5). Due in 14 days; 3 overdue fines suspend the permits (BR6). Appeal within 7 days (BR7).</td><td>AT-5.1 to 5.3, AT-6.1, 6.2, AT-10.1, 10.2</td></tr>
+    <tr><td><b>Also implemented</b></td><td>Visitor QR passes, manual gate override by IT, violation report, log clean-up.</td><td><code>VisitorController.create_pass()</code>, <code>scan()</code>; <code>AccessController.manual_override()</code>; <code>DashboardController</code></td><td>Pass: single use, max 24 h, max 3 active per host (BR4). Only IT can override and a reason is required (BR9). Logs kept 90 days (BR8).</td><td>AT-4.1 to 4.3, AT-7.1, 7.2, AT-9.2</td></tr>
+  </table>
+  <div class="cols c2" style="margin-top:12px;flex:0">
+    <div class="say" style="margin-top:0"><b>Say:</b> "Every number in a rule lives in one file, <code>rules.py</code>, with the BR number next to it. Controllers read the constant, so changing a rule is a one-line change."</div>
+    <div class="say" style="margin-top:0"><b>Honest limits (say them before the TA finds them):</b> the camera, barrier, QR scanner and InstaPay are simulated; the photo is stored as a file name only; sessions of the website live in memory.</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="top"><h1>Data management</h1><span class="pts">Data Management &middot; 5 pts</span><span class="num">5 / 7</span></div>
+  <div class="cols c2">
+    <div>
+      <div class="flow" style="margin-bottom:12px">
+        <div><b>Objects</b>Every entity is a Python <code>@dataclass</code></div><span>&rarr;</span>
+        <div><b>Repository[T]</b><code>add</code>, <code>get</code>, <code>find</code>, <code>find_one</code>, <code>remove</code>, <code>all</code></div><span>&rarr;</span>
+        <div><b>Database</b>one repository per entity, <code>commit()</code> saves all</div><span>&rarr;</span>
+        <div><b>File</b><code>campus_parking_data.json</code></div>
+      </div>
+      <div class="box">
+        <h2>How it works (<code>persistence.py</code>)</h2>
+        <ul>
+          <li><code>Repository[T]</code> is a generic in-memory store. It creates the IDs with a prefix (<code>usr-</code>, <code>veh-</code>, <code>prm-</code>, <code>fin-</code>...), so an ID tells you what it is.</li>
+          <li><code>Database</code> holds eleven repositories: users, vehicles, permits, zones, passes, violations, fines, appeals, payments, access logs, notifications.</li>
+          <li><code>Database.commit()</code> turns the dataclasses into dictionaries and writes <b>one JSON file</b>. It writes a temporary file first and then replaces the real one, so a crash in the middle cannot leave a half-written file.</li>
+          <li>On start the file is read back and each record becomes an object again. For users, the stored role chooses the right subclass (<code>USER_CLASSES</code>), so a saved student comes back as a <code>Student</code>.</li>
+          <li>Controllers call <code>self._commit()</code> after each successful action, so the data survives a restart.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="box">
+        <h2>Why JSON and not SQLite</h2>
+        <ul>
+          <li>The rubric allows objects, JSON/CSV or a light database. JSON keeps the prototype at <b>zero dependencies</b> and the file can be opened and read during the discussion.</li>
+          <li>The controllers only talk to repositories. Replacing JSON with SQLite later means rewriting <code>persistence.py</code> only. That is the point of the repository layer.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>Things worth showing</h2>
+        <ul>
+          <li>Open <code>campus_parking_data.json</code>: the password field is a hash plus a salt, never the password.</li>
+          <li>Enter a car, stop the server, start it again: the car is still inside and its bay is still reserved (test <code>parked state survives save/load</code> in <code>tests/test_extra.py</code>).</li>
+          <li>Tests use <code>Database()</code> with no path: everything stays in memory, so tests never touch the real file.</li>
+        </ul>
+      </div>
+      <div class="say"><b>Known limit:</b> the whole file is rewritten on every save and there is one copy in memory per running program, so do not run the CLI and the website on the same file at the same time. Fine for a prototype; a real system would use a database.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="top"><h1>Testing: manual and automated</h1><span class="pts">Manual testing &middot; Automated bonus +10</span><span class="num">6 / 7</span></div>
+  <div class="kpis">
+    <div class="kpi"><div class="big">51</div><small>automated tests, all passing (<code>pytest</code>)</small></div>
+    <div class="kpi"><div class="big">28</div><small>acceptance tests, one per Section 10 case: AT-1.1 ... AT-11.2 (rubric asks for 3)</small></div>
+    <div class="kpi"><div class="big">11 + 12</div><small>extra tests (bugs fixed, persistence, demo data) + website API tests</small></div>
+    <div class="kpi"><div class="big">13</div><small>manual steps M1 ... M12 in <code>docs/MANUAL_TESTING.md</code>, all "Pass"</small></div>
+  </div>
+  <div class="cols c2">
+    <div>
+      <div class="box">
+        <h2>Three acceptance tests to explain line by line</h2>
+        <table>
+          <tr><th>Test</th><th>Arrange &rarr; Act &rarr; Assert</th></tr>
+          <tr><td><b>AT-1.2</b><br>third vehicle</td><td>Register <code>AAA 111</code> and <code>BBB 222</code> &rarr; register <code>CCC 333</code> &rarr; expects <code>BusinessRuleError</code> "Vehicle limit reached" and the member still has exactly 2 vehicles.</td></tr>
+          <tr><td><b>AT-3.3</b><br>full zone</td><td>Member with an active permit, zone occupancy set to its capacity &rarr; <code>process_entry("ABC 1234", "G1")</code> &rarr; result is <code>(DENIED, "zone full")</code>.</td></tr>
+          <tr><td><b>AT-5.2</b><br>repeat fine</td><td>Log <code>WRONG_ZONE</code> twice for the same plate &rarr; second fine amount is <code>150</code> (base 100 &times; 1.5).</td></tr>
+        </table>
+        <p style="margin:7px 0 0">Test names carry the ID from the document, e.g. <code>test_AT_3_3_full_zone_denied</code>, so each one can be traced to Section 10.</p>
+      </div>
+      <div class="say"><b>Run live:</b> <code>pytest -v</code> shows every AT number in green in a few seconds. One test only: <code>pytest -k AT_3_3</code>.</div>
+    </div>
+    <div>
+      <div class="box">
+        <h2>How the tests are built (<code>tests/conftest.py</code>)</h2>
+        <ul>
+          <li>The <code>env</code> fixture builds a fresh system for every test: an in-memory <code>Database()</code>, the seed users (one per role) and zones. Tests cannot affect each other.</li>
+          <li><code>FixedClock</code> replaces the real clock, so a test can jump 15 days ahead to make a fine overdue or a permit expire, without waiting.</li>
+          <li>The simulated gateway can be told to fail once (<code>gateway.decline_next()</code>): AT-6.2 checks the fine stays <code>UNPAID</code> and that a retry works.</li>
+          <li>This is possible because of dependency injection: <code>Application(Database(), clock, gateway)</code>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>Manual testing</h2>
+        <ul>
+          <li><code>docs/MANUAL_TESTING.md</code>: table of steps, expected result and actual result for the main journey (register, permit, gate, violation, payment, visitor pass, override, lock-out, role menus).</li>
+          <li><code>tools/run_manual_script.py</code> replays the same steps through the real CLI; the transcript is saved in <code>docs/MANUAL_TEST_RUN.txt</code>.</li>
+          <li>The website was walked through in a real browser for every role, in English and in Arabic.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide tight">
+  <div class="top"><h1>Code quality, likely questions, demo order</h1><span class="pts">Code Quality &amp; Readability &middot; 10 pts</span><span class="num">7 / 7</span></div>
+  <div class="cols c3">
+    <div>
+      <div class="box">
+        <h2>Why the code is readable</h2>
+        <ul>
+          <li><b>Small files, one purpose each:</b> one model file per concept, one controller per feature.</li>
+          <li><b>Names say what they do:</b> <code>process_entry</code>, <code>request_permit</code>, <code>decide_appeal</code>, <code>is_full</code>.</li>
+          <li><b>No magic numbers:</b> every limit is a named constant in <code>rules.py</code> with its BR number.</li>
+          <li><b>Enums, not strings:</b> <code>PermitStatus</code>, <code>FineStatus</code>, <code>Role</code>, <code>Permission</code>... in <code>models/enums.py</code>.</li>
+          <li><b>Own exception types:</b> <code>ValidationError</code>, <code>BusinessRuleError</code>, <code>AccessDeniedError</code>... The view shows the message; the website maps each type to an HTTP status.</li>
+          <li><b>Type hints and docstrings</b> on classes and public methods.</li>
+          <li><b>No duplicated permission checks:</b> one <code>BaseController.require()</code>.</li>
+          <li><b>Standard library only</b>; <code>pytest</code> is needed just for the tests.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h2>Security points</h2>
+        <ul>
+          <li>Salted PBKDF2 password hashes, constant-time compare.</li>
+          <li>Role check in the controller, so the CLI and the website are protected by the same code.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box">
+      <h2>Questions you may get</h2>
+      <p class="q"><b>Where is the business logic?</b> Entity rules in <code>models/</code>, use-case flow in <code>controllers/</code>, numbers in <code>rules.py</code>. Never in a view.</p>
+      <p class="q"><b>How does a student differ from an admin in code?</b> Different subclass of <code>User</code>, different <code>permissions</code> set. Controllers only call <code>require()</code>.</p>
+      <p class="q"><b>What happens when the zone is full?</b> <code>process_entry</code> denies with reason "zone full", logs it, barrier stays closed (AT-3.3).</p>
+      <p class="q"><b>Can the same car enter twice?</b> No. <code>process_entry</code> checks <code>Vehicle.is_inside</code> before the permit; the second entry is denied "already inside".</p>
+      <p class="q"><b>How is a repeat fine calculated?</b> Count earlier violations of the vehicle in the semester window (120 days): 2nd &times;1.5, 3rd and later &times;2.</p>
+      <p class="q"><b>When is a permit suspended?</b> <code>EnforcementController</code>: 3 overdue fines suspend all the member's permits; paying them brings the permits back.</p>
+      <p class="q"><b>How would you add a new payment method?</b> New subclass of <code>PaymentGateway</code>, pass it to <code>Application</code>. No controller changes.</p>
+      <p class="q"><b>How would you move to a real database?</b> Rewrite <code>persistence.py</code> only; controllers use repositories.</p>
+      <p class="q"><b>What is simulated?</b> Camera, barrier, QR scanner, InstaPay, SMS/e-mail delivery.</p>
+      <p class="q"><b>What would you improve?</b> Tie a permit to its own zone at the gate, tie a visitor pass to the visitor gate, a real database, real QR images.</p>
+    </div>
+    <div>
+      <div class="box">
+        <h2>Demo order (about 5 minutes)</h2>
+        <ol style="margin:0;padding-left:18px">
+          <li>Double-click <b>START DEMO.bat</b>. Show the landing page, switch to Arabic and back.</li>
+          <li>Sign in as <b>Student</b>: vehicles, permits, a fine. Pay the fine.</li>
+          <li><b>Gate simulator:</b> <code>ABC 1234</code> at G1 &rarr; granted, press "Guide me to my bay". Send it again &rarr; "Already inside". Try <code>ZZZ 000</code> &rarr; unknown.</li>
+          <li>Sign in as <b>Security Officer</b>: log a violation with a photo.</li>
+          <li>Sign in as <b>Parking Admin</b>: dashboard, approve a permit, decide an appeal.</li>
+          <li>Sign in as <b>IT Admin</b>: manual override with a reason.</li>
+          <li>Terminal: <code>pytest -v</code> &rarr; 51 passed.</li>
+          <li>Open <code>models/users.py</code> and <code>controllers/access.py</code> for the OOP and MVC questions.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h2>Files to have open</h2>
+        <ul>
+          <li><code>models/users.py</code> (inheritance, abstraction, polymorphism)</li>
+          <li><code>models/zone.py</code>, <code>models/violation.py</code> (encapsulation)</li>
+          <li><code>controllers/access.py</code> (MVC flow)</li>
+          <li><code>rules.py</code>, <code>persistence.py</code></li>
+          <li><code>tests/test_acceptance.py</code></li>
+        </ul>
+      </div>
+      <div class="say"><b>One sentence for the whole project:</b> "Models hold the rules, controllers run the use cases, views only show, and 51 tests prove the acceptance cases of Section 10."</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

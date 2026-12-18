@@ -25,6 +25,7 @@ LOG_RETENTION_DAYS = 90                # BR8 / NFR6
 MAX_FAILED_LOGINS = 5                  # AT-11.2
 LOCKOUT_MINUTES = 15                   # AT-11.2
 MAX_RESPONSE_SECONDS = 2.0             # NFR1
+BAYS_PER_ROW = 10                      # parking guidance: an aisle has two facing rows of bays
 
 
 def repeat_multiplier(earlier_violations: int) -> float:

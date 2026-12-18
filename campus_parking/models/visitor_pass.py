@@ -20,6 +20,8 @@ class VisitorPass:
     token: str = ""
     status: PassStatus = PassStatus.ACTIVE
     used_at: Optional[datetime] = None
+    parked_zone_id: str = ""     # set while the visitor's car is inside (needs a plate to track)
+    parked_spot: int = 0
 
     def refresh(self, now: datetime) -> PassStatus:
         if self.status == PassStatus.ACTIVE and now > self.valid_to:

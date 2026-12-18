@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 campus_parking_data.json
 *.tmp
+campus_parking_demo.json

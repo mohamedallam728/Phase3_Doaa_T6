@@ -5,7 +5,7 @@
 |---|---|---|
 | Model | `models/`, `rules.py` | Entities and the rules that belong to one entity (a Permit knows its own state transitions, a Zone knows if it is full). |
 | Controller | `controllers/` | One class per feature; orchestrates models, repositories, notifications, payment. Checks role permissions. |
-| View | `views/`, `cli.py` | Console input/output only. No business rules. |
+| View | `views/`, `cli.py`, `web/` | Input/output only. No business rules. Two views share the same controllers: the console menus and the website (`web/api.py` maps each HTTP request to one controller call; `web/static/` is the browser frontend, English and Arabic). |
 | Persistence | `persistence.py` | `Repository[T]` per entity and a `Database` that saves/loads JSON. |
 
 ## 2. OOP principles
@@ -63,3 +63,9 @@ classDiagram
 
 ## 7. Data management
 Entities are Python dataclasses; `Database.commit()` writes one JSON file atomically (write temp file, then replace). IDs are prefixed (`prm-`, `fine-`, ...).
+
+## 8. Additions made with the web interface
+- **Second view, no new rules.** `campus_parking/web/` was added without changing a controller signature: the API layer only converts JSON to controller calls and maps each exception type to an HTTP status (`ValidationError` 400, `AuthenticationError` 401, `AccessDeniedError` 403, `NotFoundError` 404, `BusinessRuleError` 409, `AccountLockedError` 423).
+- **Parking presence.** `Vehicle` (and `VisitorPass`) now remember where they are parked (`parked_zone_id`, `parked_spot`). `AccessController.process_entry` denies a vehicle that is already inside, and `process_exit` frees a space only for a recorded entry.
+- **Bay allocation and guidance.** `ParkingZone.assign_spot()` reserves the lowest free numbered bay at entry and `release_spot()` frees it at exit; `AccessController.guidance()` describes the bay (aisle, side, position) for the "Guide me to my bay" / "Find my car" screens. The layout constant is `rules.BAYS_PER_ROW`.
+- **Arabic.** Translation is a view concern only: `web/static/i18n.js` (dictionary + patterns) is applied when the page builds its text nodes. Models, controllers and the API keep producing the same English messages.

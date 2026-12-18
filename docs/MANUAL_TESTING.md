@@ -21,3 +21,22 @@ The same steps were also executed by the script `tools/run_manual_script.py`; it
 | M12 | Log in as officer / admin / IT | Each role only sees its own menu | Pass |
 
 Automated equivalents of all acceptance tests: `pytest -v`.
+
+## Website checks
+
+Run `python -m campus_parking.web --demo` (or double-click `START DEMO.bat`) and open http://127.0.0.1:8000.
+These steps were run in Google Chrome driven step by step through the pages (18 Dec 2026).
+
+| # | Steps | Expected | Result |
+|---|---|---|---|
+| W1 | Sign in with each of the five demo accounts | Each role lands on its own workspace and sees only its own menu | Pass |
+| W2 | Gate simulator -> Car arrives, G1, `ABC 1234` | GRANTED, barrier opens, button "Guide me to my bay A-064" | Pass |
+| W3 | Press the guide button | Map of the aisle with the reserved bay highlighted and the route to it | Pass |
+| W4 | Send `ABC 1234` at G1 again | DENIED "Already inside", no extra space taken | Pass |
+| W5 | Gate simulator -> `KRM 9090` (3 overdue fines) and `ZZZ 000` (unknown) | DENIED "Permit suspended" / "Unrecognized" | Pass |
+| W6 | Student -> Vehicles -> "Find my car" | Same guidance map for the parked vehicle | Pass |
+| W7 | Student -> Vehicles -> register plate `!!` | Error shown inside the form, nothing saved | Pass |
+| W8 | Press the language button (العربية) on the landing page | Whole page in Arabic, right-to-left; choice kept after reload | Pass |
+| W9 | In Arabic, visit every page of every role, the gate simulator and the dialogs | No English interface text left (only user data such as names and plates) | Pass |
+| W10 | Press "English" | Interface returns to English, left-to-right | Pass |
+| W11 | Open the site at phone width (390 px), English and Arabic | No horizontal scrolling | Pass |

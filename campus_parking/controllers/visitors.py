@@ -7,6 +7,7 @@ from campus_parking.controllers.base import BaseController
 from campus_parking.exceptions import BarrierUnresponsiveError, BusinessRuleError, ValidationError
 from campus_parking.models.enums import (AccessDecision, AccessMethod, Channel, PassStatus,
                                          Permission)
+from campus_parking.models.vehicle import normalize_plate
 from campus_parking.models.visitor_pass import VisitorPass
 
 
@@ -67,6 +68,8 @@ class VisitorController(BaseController):
         except BarrierUnresponsiveError:
             return deny("barrier not responding")
         vpass.use(now)
+        if normalize_plate(vpass.plate):              # only a car with a known plate can be tracked
+            vpass.parked_zone_id, vpass.parked_spot = zone.id, zone.assign_spot()
         zone.enter()
         self.access._log(gate, vpass.plate, AccessDecision.GRANTED, AccessMethod.QR, "visitor")
         gate.close()

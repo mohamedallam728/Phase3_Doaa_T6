@@ -49,6 +49,8 @@ class AccessController(BaseController):
         vehicle = self.db.vehicles.find_one(lambda v: v.plate == plate)
         if vehicle is None:
             return self._deny(gate, plate, "unrecognized", started)
+        if vehicle.is_inside:      # one vehicle = one space: it must leave before entering again
+            return self._deny(gate, plate, "already inside", started)
         self.enforcement.refresh_member(vehicle.owner_id)
         today = self.clock.now().date()
         permits = self.db.permits.find(lambda p: p.vehicle_id == vehicle.id)
@@ -69,6 +71,7 @@ class AccessController(BaseController):
             gate.open()
         except BarrierUnresponsiveError:
             return self._deny(gate, plate, "barrier not responding", started)
+        vehicle.park(zone.id, zone.assign_spot())     # remember where it is (and reserve a bay)
         zone.enter()
         self._log(gate, plate, AccessDecision.GRANTED, AccessMethod.LPR, started=started)
         gate.close()                                  # vehicle has passed
@@ -84,11 +87,64 @@ class AccessController(BaseController):
             gate.open()
         except BarrierUnresponsiveError:
             return self._deny(gate, plate, "barrier not responding", started)
-        zone.leave()
-        self._log(gate, plate, AccessDecision.GRANTED, AccessMethod.LPR, "exit", started=started)
+        reason = self._release_space(plate, zone)
+        self._log(gate, plate, AccessDecision.GRANTED, AccessMethod.LPR, reason, started=started)
         gate.close()
         self._commit()
-        return AccessDecision.GRANTED, "exit"
+        return AccessDecision.GRANTED, reason
+
+    def _release_space(self, plate: str, gate_zone) -> str:
+        """Free the space the leaving vehicle really occupied. The barrier always opens on exit
+        (a car is never trapped), but a space is only freed once per recorded entry."""
+        vehicle = self.db.vehicles.find_one(lambda v: v.plate == plate)
+        if vehicle is not None:
+            if not vehicle.is_inside:
+                return "not recorded inside"          # nothing to free: occupancy is unchanged
+            parked = self.db.zones.find_one(lambda z: z.id == vehicle.parked_zone_id) or gate_zone
+            parked.release_spot(vehicle.parked_spot)
+            parked.leave()
+            vehicle.unpark()
+            return "exit"
+        vpass = self.db.passes.find_one(
+            lambda p: p.parked_zone_id and normalize_plate(p.plate) == plate)
+        if vpass is not None:
+            parked = self.db.zones.find_one(lambda z: z.id == vpass.parked_zone_id) or gate_zone
+            parked.release_spot(vpass.parked_spot)
+            parked.leave()
+            vpass.parked_zone_id, vpass.parked_spot = "", 0
+            return "exit"
+        gate_zone.leave()                             # untracked vehicle (e.g. visitor without a plate)
+        return "exit"
+
+    # ---- parking guidance -------------------------------------------------
+    def guidance(self, zone_id: str, spot: int):
+        """Where to park: the reserved bay, its aisle/side, and the state of the bays around it."""
+        zone = self.db.zones.get(zone_id)
+        gate = zone.gates[0] if zone.gates else None
+        info = {"zone_id": zone.id, "zone": zone.name, "gate": (gate.name or gate.id) if gate else "",
+                "spot": spot or None, "label": zone.spot_label(spot) if spot else None}
+        if not spot:
+            return info
+        per_aisle = rules.BAYS_PER_ROW * 2
+        aisle, index = (spot - 1) // per_aisle + 1, (spot - 1) % per_aisle
+        first = (aisle - 1) * per_aisle + 1
+        last = min(zone.capacity, first + per_aisle - 1)
+        taken, untracked, states = set(zone.taken_spots), zone.untracked, {}
+        for n in range(1, last + 1):                  # same filling assumption as assign_spot()
+            if n == spot:
+                states[n] = "yours"
+            elif n in taken:
+                states[n] = "taken"
+            elif untracked:
+                untracked -= 1
+                states[n] = "taken"
+            else:
+                states[n] = "free"
+        info.update(aisle=aisle, side="left" if index < rules.BAYS_PER_ROW else "right",
+                    position=index % rules.BAYS_PER_ROW + 1, bays_per_row=rules.BAYS_PER_ROW,
+                    bays=[{"n": n, "label": zone.spot_label(n), "state": states[n]}
+                          for n in range(first, last + 1)])
+        return info
 
     # ---- FR7: manual override --------------------------------------------
     def manual_override(self, user, gate_id: str, reason: str):

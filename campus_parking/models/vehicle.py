@@ -26,3 +26,15 @@ class Vehicle:
     make: str = ""
     model: str = ""
     color: str = ""
+    parked_zone_id: str = ""     # zone the vehicle is inside right now ("" = not on campus)
+    parked_spot: int = 0         # numbered bay reserved for it at entry (0 = none)
+
+    @property
+    def is_inside(self) -> bool:
+        return bool(self.parked_zone_id)
+
+    def park(self, zone_id: str, spot: int) -> None:
+        self.parked_zone_id, self.parked_spot = zone_id, spot
+
+    def unpark(self) -> None:
+        self.parked_zone_id, self.parked_spot = "", 0
