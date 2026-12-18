@@ -43,7 +43,7 @@ def decode(tp, value):
     if value is None:
         return None
     origin = get_origin(tp)
-    if origin in (Union, types.UnionType):
+    if origin in (Union, getattr(types, "UnionType", Union)):  # UnionType exists on 3.10+ only
         inner = [a for a in get_args(tp) if a is not type(None)]
         return decode(inner[0], value)
     if origin is list:

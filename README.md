@@ -3,11 +3,21 @@
 Software Engineering course project, Cairo University (FCAI). Team T6 — TA: Doaa.
 Working code prototype built on the Phase 1 requirements and Phase 2 UML design.
 
-**Team:** Mohamed Alaaeldin, Ahmed Mohamed Waly, Faisal Hassan Alhejairi, Eyad Ahmed Kamal, Mazen Mohamed Ibrahim
+**Team:**
+
+| Name | ID |
+|---|---|
+| Mohamed Alaaeldin Allam | 20256079 |
+| Eyad Ahmed Kamal | 20256023 |
+| Faisal Hassan Alhejairi | 20255113 |
+| Ahmed Mohamed Waly | 20256061 |
+| Mazen Mohamed Ibrahim | 20256002 |
 
 ## Run
 
-Requires Python 3.10+ (no third-party packages to run; `pytest` only for tests).
+Requires Python 3.10+ (no third-party packages to run; `pytest` only for tests). The website and `demo.py`
+also run on Python 3.9 (`persistence.py` no longer depends on `types.UnionType`, which only exists on 3.10+);
+the test suite has not been verified on 3.9.
 
 ```bash
 python -m campus_parking     # interactive CLI (role menus + gate simulator)
