@@ -1,0 +1,23 @@
+# Manual Testing
+
+Run `python -m campus_parking` (delete `campus_parking_data.json` first for a clean start) and follow the steps.
+The same steps were also executed by the script `tools/run_manual_script.py`; its full console transcript is in
+`docs/MANUAL_TEST_RUN.txt` (run it again with `python tools/run_manual_script.py`).
+
+| # | Steps | Expected | Result (18 Dec 2026) |
+|---|---|---|---|
+| M1 | Login student -> Register vehicle `ABC 1234` | "Registered ABC 1234" | Pass |
+| M2 | Register 2nd vehicle, then a 3rd | 3rd rejected: limit 2 | Pass |
+| M3 | Request permit for Zone A | Permit PENDING, admin notified | Pass |
+| M3b | Student requests a permit for Zone B (staff only) | Refused: zone does not accept STUDENT permits | Pass |
+| M4 | Login admin -> Pending permits -> approve | Permit ACTIVE until semester end (31 Jan); student gets notification | Pass |
+| M5 | Gate simulator -> Car arrives, G1, `ABC 1234` | GRANTED, Zone A occupancy +1 | Pass |
+| M6 | Same with `ZZZ 999` | DENIED unrecognized | Pass |
+| M7 | Login officer -> Log violation WRONG_ZONE, plate `ABC 1234`, photo `p.jpg` | Fine 100 EGP | Pass |
+| M8 | Login student -> My fines -> Pay | Payment CONFIRMED, fine PAID | Pass |
+| M9 | Student -> Create visitor pass (3 h), then gate simulator -> Visitor scans QR (G3) twice | 1st GRANTED, 2nd DENIED (already used) | Pass |
+| M10 | Login IT admin -> Manual gate override G1 with reason | Gate opened; Parking Admin notified (visible in admin "Notifications") | Pass |
+| M11 | Login as student 5 times with a wrong password, then with the right one | Account locked 15 minutes | Pass |
+| M12 | Log in as officer / admin / IT | Each role only sees its own menu | Pass |
+
+Automated equivalents of all acceptance tests: `pytest -v`.

@@ -1,0 +1,819 @@
+
+
+######## M1  student registers ABC 1234
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 1
+Plate: ABC 1234
+Make: Toyota
+Model: Yaris
+Colour: White
+[ok] Registered ABC 1234
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M2  student registers 2nd and 3rd vehicle (3rd must fail)
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 1
+Plate: DEF 5678
+Make: Kia
+Model: Rio
+Colour: Red
+[ok] Registered DEF 5678
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 1
+Plate: GHI 9012
+Make: Ford
+Model: Focus
+Colour: Blue
+[!] Vehicle limit reached (maximum 2 vehicles).
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M3  student requests permit (vehicle 1, Zone A)
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 2
+  1. ABC 1234
+  2. DEF 5678
+Number: 1
+  1. Zone A (Students)
+  2. Zone B (Faculty/Staff)
+  3. Visitor Zone
+Number: 1
+[ok] Request prm-759bd47d sent for review
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 3
+ID            Status   Expiry
+-----------------------------
+prm-759bd47d  PENDING  None  
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M3b student requests a Zone B (staff-only) permit for vehicle 2 -> must be refused
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 2
+  1. ABC 1234
+  2. DEF 5678
+Number: 2
+  1. Zone A (Students)
+  2. Zone B (Faculty/Staff)
+  3. Visitor Zone
+Number: 2
+[!] Zone B (Faculty/Staff) does not accept STUDENT permits.
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M4  admin approves the permit and views dashboard
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: admin@campus.edu
+Password: admin1234
+[ok] Welcome Mona Admin (PARKING_ADMIN)
+
+=== Parking Admin ===
+  1. Pending permits
+  2. Pending appeals
+  3. Dashboard
+  4. Change zone capacity
+  5. Violation report (today)
+  6. Notifications
+  0. Back / Logout
+Choose: 1
+  1. prm-759bd47d vehicle veh-85468aaa
+Number: 1
+Approve? (y/n): y
+[ok] Approved
+
+=== Parking Admin ===
+  1. Pending permits
+  2. Pending appeals
+  3. Dashboard
+  4. Change zone capacity
+  5. Violation report (today)
+  6. Notifications
+  0. Back / Logout
+Choose: 3
+Zone                    Occupied  Capacity  %  
+-----------------------------------------------
+Zone A (Students)       0         100       0.0
+Zone B (Faculty/Staff)  0         50        0.0
+Visitor Zone            0         20        0.0
+
+=== Parking Admin ===
+  1. Pending permits
+  2. Pending appeals
+  3. Dashboard
+  4. Change zone capacity
+  5. Violation report (today)
+  6. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M4b student sees notification
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 9
+When          Message                                   
+--------------------------------------------------------
+18 Dec 13:15  Your permit was approved until 2027-01-31.
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M5/M6 gate simulator: ABC 1234 at G1, then unknown ZZZ 999
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 2
+
+=== Gate simulator ===
+  1. Car arrives (LPR)
+  2. Car leaves
+  3. Visitor scans QR
+  0. Back / Logout
+Choose: 1
+Gate id (G1 student, G2 staff, G3 visitor): G1
+Plate: ABC 1234
+  -> GRANTED 
+
+=== Gate simulator ===
+  1. Car arrives (LPR)
+  2. Car leaves
+  3. Visitor scans QR
+  0. Back / Logout
+Choose: 1
+Gate id (G1 student, G2 staff, G3 visitor): G1
+Plate: ZZZ 999
+  -> DENIED unrecognized
+
+=== Gate simulator ===
+  1. Car arrives (LPR)
+  2. Car leaves
+  3. Visitor scans QR
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M7  officer logs WRONG_ZONE violation for ABC 1234
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: security@campus.edu
+Password: security123
+[ok] Welcome Hany Security (SECURITY_OFFICER)
+
+=== Security Officer ===
+  1. Log violation
+  2. Availability
+  0. Back / Logout
+Choose: 1
+  1. WRONG_ZONE
+  2. EXPIRED_PERMIT
+  3. BLOCKING_GATE_OR_FIRE_LANE
+  4. DISABLED_SPOT_MISUSE
+Number: 1
+Plate: ABC 1234
+Photo file name: p.jpg
+[ok] Fine 100 EGP issued
+
+=== Security Officer ===
+  1. Log violation
+  2. Availability
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M8  student pays the fine
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 5
+ID            Amount  Status  Due       
+----------------------------------------
+fin-8f7e2222  100     UNPAID  2027-01-01
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 6
+  1. fin-8f7e2222 100 EGP UNPAID
+Number: 1
+[ok] Payment CONFIRMED IP-000001
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 5
+ID            Amount  Status  Due       
+----------------------------------------
+fin-8f7e2222  100     PAID    2027-01-01
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M9  student creates visitor pass, visitor scans twice at G3
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[ok] Welcome Sara Student (STUDENT)
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 8
+Valid for how many hours (max 24): 3
+Visitor name: Guest Speaker
+Phone or e-mail: 0101234567
+Visitor plate (optional): 
+[ok] QR token: hQWppHygVdBcGrkBtyTtGg
+
+=== Member menu ===
+  1. Register vehicle
+  2. Request permit
+  3. My permits
+  4. Availability
+  5. My fines
+  6. Pay a fine
+  7. Appeal a fine
+  8. Create visitor pass
+  9. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 2
+
+=== Gate simulator ===
+  1. Car arrives (LPR)
+  2. Car leaves
+  3. Visitor scans QR
+  0. Back / Logout
+Choose: 3
+Gate id (G1 student, G2 staff, G3 visitor): G3
+QR token: hQWppHygVdBcGrkBtyTtGg
+  -> GRANTED 
+
+=== Gate simulator ===
+  1. Car arrives (LPR)
+  2. Car leaves
+  3. Visitor scans QR
+  0. Back / Logout
+Choose: 3
+Gate id (G1 student, G2 staff, G3 visitor): G3
+QR token: hQWppHygVdBcGrkBtyTtGg
+  -> DENIED pass already used
+
+=== Gate simulator ===
+  1. Car arrives (LPR)
+  2. Car leaves
+  3. Visitor scans QR
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M10 IT admin overrides gate G1
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: it@campus.edu
+Password: itadmin123
+[ok] Welcome Ibrahim IT (IT_ADMIN)
+
+=== IT Admin ===
+  1. Manual gate override
+  2. Purge logs older than 90 days
+  0. Back / Logout
+Choose: 1
+Gate id (G1/G2/G3): G1
+Reason: camera failure
+[ok] Gate opened
+
+=== IT Admin ===
+  1. Manual gate override
+  2. Purge logs older than 90 days
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M10b non-IT user (security) has no override option; admin sees the override notification
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: admin@campus.edu
+Password: admin1234
+[ok] Welcome Mona Admin (PARKING_ADMIN)
+
+=== Parking Admin ===
+  1. Pending permits
+  2. Pending appeals
+  3. Dashboard
+  4. Change zone capacity
+  5. Violation report (today)
+  6. Notifications
+  0. Back / Logout
+Choose: 6
+When          Message                                                  
+-----------------------------------------------------------------------
+18 Dec 13:15  New permit request prm-759bd47d awaits review.           
+18 Dec 13:15  Gate Gate 1 opened manually by Ibrahim IT: camera failure
+
+=== Parking Admin ===
+  1. Pending permits
+  2. Pending appeals
+  3. Dashboard
+  4. Change zone capacity
+  5. Violation report (today)
+  6. Notifications
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M12 role-based menus: security officer only sees 2 options
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: security@campus.edu
+Password: security123
+[ok] Welcome Hany Security (SECURITY_OFFICER)
+
+=== Security Officer ===
+  1. Log violation
+  2. Availability
+  0. Back / Logout
+Choose: 0
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
+
+
+######## M11 five wrong passwords, then the right one is still refused (locked)
+Smart Campus Parking & Permit Management System
+Demo logins: student@campus.edu/student123, staff@campus.edu/staff1234, security@campus.edu/security123, admin@campus.edu/admin1234, it@campus.edu/itadmin123
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: bad
+[!] Wrong email or password.
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: bad
+[!] Wrong email or password.
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: bad
+[!] Wrong email or password.
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: bad
+[!] Wrong email or password.
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: bad
+[!] Wrong email or password.
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 1
+Email: student@campus.edu
+Password: student123
+[!] Account locked until 13:30. Try again later.
+
+=== Welcome ===
+  1. Login
+  2. Gate simulator (LPR / QR)
+  3. Quit
+  0. Back / Logout
+Choose: 0
+Goodbye.
