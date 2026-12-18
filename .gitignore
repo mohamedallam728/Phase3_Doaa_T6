@@ -1,5 +1,0 @@
-__pycache__/
-.pytest_cache/
-*.pyc
-campus_parking_data.json
-*.tmp
