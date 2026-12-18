@@ -806,6 +806,18 @@ const findCar = (vehicle) => (e) => runAction(e.currentTarget, async () => {
   openGuidance(guidance, vehicle.plate);
 });
 
+/** Sold or replaced a car: removing it frees one of the two vehicle places. */
+const removeVehicle = (vehicle) => () => confirmDialog({
+  title: `Remove ${vehicle.plate}`, confirm: 'Remove vehicle', confirmClass: 'btn-danger',
+  message: 'Use this when you sold or no longer use this car. Its permit is revoked and the plate will no ' +
+    'longer open a gate. Fines already issued stay on your account.',
+  action: async () => {
+    await POST(`/vehicles/${vehicle.id}/remove`);
+    toast(`Vehicle ${vehicle.plate} removed.`);
+    refresh();
+  },
+});
+
 async function viewVehicles() {
   const { vehicles, limit } = await GET('/vehicles');
   const form = buildForm({
@@ -832,10 +844,14 @@ async function viewVehicles() {
         { label: 'Location', cell: (r) => (r.parked_zone
           ? mainSub(badge('ACTIVE', r.parked_label ? `Bay ${r.parked_label}` : 'On campus'), r.parked_zone)
           : h('span', { class: 'dim' }, 'Not on campus')) },
-        { label: '', cls: 'actions', cell: (r) => r.parked_zone && h('button', { class: 'btn btn-sm', onclick: findCar(r) }, icon('car'), 'Find my car') },
+        { label: '', cls: 'actions', cell: (r) => h('div', { class: 'row-actions' },
+          r.parked_zone && h('button', { class: 'btn btn-sm', onclick: findCar(r) }, icon('car'), 'Find my car'),
+          h('button', { class: 'btn btn-sm btn-ghost btn-remove', onclick: removeVehicle(r),
+            title: r.parked_zone ? 'Drive the car out before removing it.' : null }, icon('trash'), 'Remove')) },
       ], vehicles, empty('No vehicles yet', 'Register your first vehicle to request a permit.', 'car')), { sub: `${vehicles.length} of ${limit} registered` }),
       card('Register a vehicle', vehicles.length >= limit
-        ? h('div', { class: 'note' }, icon('info'), h('span', null, `You have reached the limit of ${limit} vehicles.`))
+        ? h('div', { class: 'note' }, icon('info'), h('span', null, `You have reached the limit of ${limit} vehicles.`,
+          ' ', 'Sold a car? Remove it from the list to register another one.'))
         : form, { flush: false })),
   ];
 }

@@ -19,6 +19,7 @@ The same steps were also executed by the script `tools/run_manual_script.py`; it
 | M10 | Login IT admin -> Manual gate override G1 with reason | Gate opened; Parking Admin notified (visible in admin "Notifications") | Pass |
 | M11 | Login as student 5 times with a wrong password, then with the right one | Account locked 15 minutes | Pass |
 | M12 | Log in as officer / admin / IT | Each role only sees its own menu | Pass |
+| M13 | Student with 2 vehicles -> 10. Remove a vehicle -> pick one -> `y`, then register a new plate | Old car removed, its permit revoked; the new car is accepted | Pass |
 
 Automated equivalents of all acceptance tests: `pytest -v`.
 
@@ -39,4 +40,5 @@ These steps were run in Google Chrome driven step by step through the pages (18 
 | W8 | Press the language button (العربية) on the landing page | Whole page in Arabic, right-to-left; choice kept after reload | Pass |
 | W9 | In Arabic, visit every page of every role, the gate simulator and the dialogs | No English interface text left (only user data such as names and plates) | Pass |
 | W10 | Press "English" | Interface returns to English, left-to-right | Pass |
+| W12 | Student (demo data, 2 cars) -> Vehicles -> Remove on the parked car, then on the other car | Parked car refused ("Drive it out before removing it"); other car removed, its permit shows Revoked, the register form is back | Pass |
 | W11 | Open the site at phone width (390 px), English and Arabic | No horizontal scrolling | Pass |

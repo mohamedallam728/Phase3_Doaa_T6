@@ -68,7 +68,7 @@
     <div><b>20</b><span>OO architecture (MVC)</span><small>Slides 2-3: layers, the 20 classes of Section 11, the four OOP principles</small></div>
     <div><b>15</b><span>Core features</span><small>Slide 4: accounts, permits, spaces, violations and fines</small></div>
     <div><b>5</b><span>Data management</span><small>Slide 5: dataclasses, repositories, one JSON file</small></div>
-    <div><b>+10</b><span>Testing</span><small>Slide 6: manual script and 51 automated pytest tests</small></div>
+    <div><b>+10</b><span>Testing</span><small>Slide 6: manual script and 56 automated pytest tests</small></div>
     <div><b>10</b><span>Code quality</span><small>Slide 7: readability, plus likely questions and the demo order</small></div>
   </div>
   <p style="margin-top:26px;font-size:14px">Run it: <code style="background:#23232a;color:#f5b83d">python -m campus_parking</code> (CLI) &middot; <code style="background:#23232a;color:#f5b83d">python -m campus_parking.web</code> or double-click <b>START WEBSITE.bat</b> / <b>START DEMO.bat</b> (website, English and Arabic) &middot; <code style="background:#23232a;color:#f5b83d">pytest</code> (tests)</p>
@@ -169,7 +169,7 @@
   <div class="top"><h1>Core features: requirement &rarr; code &rarr; rule &rarr; test</h1><span class="pts">Core Feature Execution &middot; 15 pts</span><span class="num">4 / 7</span></div>
   <table>
     <tr><th style="width:15%">Rubric item</th><th style="width:25%">What the system does</th><th style="width:27%">Code that does it</th><th style="width:20%">Business rule enforced</th><th>Tests</th></tr>
-    <tr><td><b>User account operations</b></td><td>Sign in, five roles, each role sees only its own actions. Register up to two vehicles.</td><td><code>AuthController.login()</code>, <code>User.authenticate()</code>, <code>VehicleController.register_vehicle()</code></td><td>5 wrong passwords lock the account for 15 minutes. Max 2 vehicles per member, a plate belongs to one member (BR1).</td><td>AT-1.1 to 1.3, AT-11.1, AT-11.2</td></tr>
+    <tr><td><b>User account operations</b></td><td>Sign in, five roles, each role sees only its own actions. Register up to two vehicles; remove a sold one to free its place.</td><td><code>AuthController.login()</code>, <code>User.authenticate()</code>, <code>VehicleController.register_vehicle()</code>, <code>remove_vehicle()</code></td><td>5 wrong passwords lock the account for 15 minutes. Max 2 vehicles per member, a plate belongs to one member (BR1). A removed car loses its permit; its fines stay.</td><td>AT-1.1 to 1.3, AT-11.1, AT-11.2</td></tr>
     <tr><td><b>Permit processing</b></td><td>Member requests a permit for a zone. Parking admin approves or rejects with a reason. Member is notified.</td><td><code>PermitController.request_permit()</code>, <code>approve()</code>, <code>reject()</code>; state inside <code>Permit</code></td><td>Zone must accept the permit type. Blocked with 3 or more overdue fines. Valid until the end of the semester.</td><td>AT-8.1 to 8.3</td></tr>
     <tr><td><b>Space allocation and status checks</b></td><td>Gate reads the plate and decides in under 2 s. Occupancy changes on entry and exit. A free bay is reserved and the driver is guided to it. Live availability and admin dashboard.</td><td><code>AccessController.process_entry()</code>, <code>process_exit()</code>, <code>guidance()</code>; <code>ParkingZone.enter()</code>, <code>leave()</code>, <code>assign_spot()</code>; <code>ZoneController.availability()</code></td><td>Denied when: unknown plate, already inside, permit suspended or expired, wrong zone type, zone full. Every decision is written to <code>AccessLog</code>.</td><td>AT-2.1, 2.2, AT-3.1 to 3.4, AT-9.1 + extra tests (double entry, bay guidance)</td></tr>
     <tr><td><b>Violation and fine processing</b></td><td>Officer logs a violation with a photo. A fine is issued to the owner. Member pays online or appeals. Admin decides the appeal.</td><td><code>ViolationController.log_violation()</code>, <code>submit_appeal()</code>, <code>decide_appeal()</code>; <code>PaymentController.pay_fine()</code>; <code>EnforcementController</code></td><td>Photo is mandatory. Repeat in the same semester costs 1.5x then 2x (BR5). Due in 14 days; 3 overdue fines suspend the permits (BR6). Appeal within 7 days (BR7).</td><td>AT-5.1 to 5.3, AT-6.1, 6.2, AT-10.1, 10.2</td></tr>
@@ -228,9 +228,9 @@
 <section class="slide">
   <div class="top"><h1>Testing: manual and automated</h1><span class="pts">Manual testing &middot; Automated bonus +10</span><span class="num">6 / 7</span></div>
   <div class="kpis">
-    <div class="kpi"><div class="big">51</div><small>automated tests, all passing (<code>pytest</code>)</small></div>
+    <div class="kpi"><div class="big">56</div><small>automated tests, all passing (<code>pytest</code>)</small></div>
     <div class="kpi"><div class="big">28</div><small>acceptance tests, one per Section 10 case: AT-1.1 ... AT-11.2 (rubric asks for 3)</small></div>
-    <div class="kpi"><div class="big">11 + 12</div><small>extra tests (bugs fixed, persistence, demo data) + website API tests</small></div>
+    <div class="kpi"><div class="big">15 + 13</div><small>extra tests (bugs fixed, vehicle removal, persistence, demo data) + website API tests</small></div>
     <div class="kpi"><div class="big">13</div><small>manual steps M1 ... M12 in <code>docs/MANUAL_TESTING.md</code>, all "Pass"</small></div>
   </div>
   <div class="cols c2">
@@ -318,7 +318,7 @@
           <li>Sign in as <b>Security Officer</b>: log a violation with a photo.</li>
           <li>Sign in as <b>Parking Admin</b>: dashboard, approve a permit, decide an appeal.</li>
           <li>Sign in as <b>IT Admin</b>: manual override with a reason.</li>
-          <li>Terminal: <code>pytest -v</code> &rarr; 51 passed.</li>
+          <li>Terminal: <code>pytest -v</code> &rarr; 56 passed.</li>
           <li>Open <code>models/users.py</code> and <code>controllers/access.py</code> for the OOP and MVC questions.</li>
         </ol>
       </div>
@@ -332,7 +332,7 @@
           <li><code>tests/test_acceptance.py</code></li>
         </ul>
       </div>
-      <div class="say"><b>One sentence for the whole project:</b> "Models hold the rules, controllers run the use cases, views only show, and 51 tests prove the acceptance cases of Section 10."</div>
+      <div class="say"><b>One sentence for the whole project:</b> "Models hold the rules, controllers run the use cases, views only show, and 56 tests prove the acceptance cases of Section 10."</div>
     </div>
   </div>
 </section>

@@ -11,12 +11,14 @@ class Permit:
     """Digital permit linked to one vehicle (replaces paper stickers).
 
     Lifecycle (Section 14.1): PENDING -> ACTIVE / REJECTED; ACTIVE <-> SUSPENDED;
-    ACTIVE -> EXPIRED (by date) or REVOKED.
+    ACTIVE -> EXPIRED (by date) or REVOKED; PENDING/ACTIVE/SUSPENDED -> REVOKED when the
+    member removes the vehicle.
     """
 
     id: str = ""
     vehicle_id: str = ""
     member_id: str = ""
+    plate: str = ""               # copy of the plate, so the history stays readable if the vehicle is removed
     permit_type: PermitType = PermitType.STUDENT
     zone_id: str = ""
     status: PermitStatus = PermitStatus.PENDING
@@ -43,7 +45,7 @@ class Permit:
             self.status = PermitStatus.ACTIVE
 
     def revoke(self) -> None:
-        if self.status in (PermitStatus.ACTIVE, PermitStatus.SUSPENDED):
+        if self.status in (PermitStatus.PENDING, PermitStatus.ACTIVE, PermitStatus.SUSPENDED):
             self.status = PermitStatus.REVOKED
 
     def refresh(self, today: date) -> PermitStatus:

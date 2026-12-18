@@ -600,6 +600,9 @@ input[type="date"].input { color-scheme: dark; }
    Flex and grid follow the page direction on their own; these rules flip what was written
    with a physical side. Plates, tokens, the gate scene and the bay map stay left-to-right. */
 .lang-btn { font-weight: 600; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.btn-remove { color: var(--muted); }
+.btn-remove:hover:not(:disabled) { color: var(--critical-text); background: rgba(220, 60, 61, .08); border-color: rgba(220, 60, 61, .5); }
 .side-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 [dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif; }
 [dir="rtl"] *:not(.plate):not(.plate-input):not(.guide-label):not(.ticket-token) { letter-spacing: 0 !important; }

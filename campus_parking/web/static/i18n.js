@@ -144,7 +144,12 @@ const AR = {
   'No parking zones are configured.': 'لا توجد مناطق مواقف مُعدّة.', 'No notifications': 'لا توجد إشعارات',
   'Messages about permits, fines and gates appear here.': 'رسائل التصاريح والغرامات والبوابات تظهر هنا.',
   'This vehicle is not on campus right now.': 'هذه المركبة ليست داخل الحرم الآن.',
-  'Register vehicle': 'سجّل المركبة', 'Plate number': 'رقم اللوحة', '3 to 10 letters or digits.': 'من 3 إلى 10 حروف أو أرقام.',
+  'Register vehicle': 'سجّل المركبة',
+  'Remove': 'حذف', 'Remove vehicle': 'حذف المركبة',   'Sold a car? Remove it from the list to register another one.': 'بعت سيارة؟ احذفها من القائمة لتسجيل سيارة أخرى.',
+  'Use this when you sold or no longer use this car. Its permit is revoked and the plate will no longer open a gate. Fines already issued stay on your account.':
+    'استخدم هذا إذا بعت السيارة أو لم تعد تستخدمها. سيُلغى تصريحها ولن تفتح لوحتها أي بوابة. الغرامات التي صدرت بالفعل تبقى على حسابك.',
+  'Drive the car out before removing it.': 'أخرج السيارة من الحرم قبل حذفها.',
+  'This vehicle is parked on campus. Drive it out before removing it.': 'هذه المركبة داخل الحرم الآن. أخرجها أولًا ثم احذفها.', 'Plate number': 'رقم اللوحة', '3 to 10 letters or digits.': 'من 3 إلى 10 حروف أو أرقام.',
   'Make': 'الماركة', 'Model': 'الموديل', 'Colour': 'اللون', 'White': 'أبيض',
   'My vehicles': 'مركباتي', 'Find my car': 'أين سيارتي؟', 'No vehicles yet': 'لا توجد مركبات بعد',
   'Register your first vehicle to request a permit.': 'سجّل أول مركبة لك لتطلب تصريحًا.', 'Register a vehicle': 'تسجيل مركبة',
@@ -314,6 +319,9 @@ const PATTERNS = [
   // member views
   [/^Welcome, (.+)$/, (m) => `مرحبًا، ${m[1]}`],
   [/^Vehicle (.+) registered\.$/, (m) => `تم تسجيل المركبة ${m[1]}.`],
+  [/^Vehicle (.+) removed\.$/, (m) => `تم حذف المركبة ${m[1]}.`],
+  [/^Remove (.+)$/, (m) => `حذف ${m[1]}`],
+  [/^Vehicle (.+) was removed from your account\.( Its permit was revoked\.)?$/, (m) => `تم حذف المركبة ${m[1]} من حسابك.${m[2] ? ' تم إلغاء تصريحها.' : ''}`],
   [/^You can register up to (\d+) vehicles\. Each plate can belong to one member only\.$/, (m) => `يمكنك تسجيل حتى ${m[1]} مركبات. كل لوحة تخص عضوًا واحدًا فقط.`],
   [/^You have reached the limit of (\d+) vehicles\.$/, (m) => `وصلت للحد الأقصى وهو ${m[1]} مركبات.`],
   [/^Pay (.+ EGP) for "(.+)" with InstaPay\? The payment gateway is simulated in this prototype: no real money moves\.$/,

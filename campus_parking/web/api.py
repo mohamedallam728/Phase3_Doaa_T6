@@ -154,7 +154,7 @@ class Api:
         data = encode(permit)
         vehicle = self._db.vehicles.find_one(lambda v: v.id == permit.vehicle_id)
         member = self._db.users.find_one(lambda u: u.id == permit.member_id)
-        data.update(plate=vehicle.plate if vehicle else "",
+        data.update(plate=vehicle.plate if vehicle else permit.plate,
                     vehicle=" ".join(filter(None, [vehicle.color, vehicle.make, vehicle.model]))
                     if vehicle else "",
                     zone_name=self._zone_name(permit.zone_id),
@@ -308,6 +308,11 @@ class Api:
         vehicle = self.app.vehicles.register_vehicle(
             req.user, _text(b, "plate"), _text(b, "make"), _text(b, "model"), _text(b, "color"))
         return {"vehicle": encode(vehicle)}
+
+    @route("POST", r"/vehicles/(?P<vehicle_id>[\w-]+)/remove")
+    def remove_vehicle(self, req):
+        vehicle = self.app.vehicles.remove_vehicle(req.user, req.params["vehicle_id"])
+        return {"removed": encode(vehicle)}
 
     @route("GET", r"/vehicles/(?P<vehicle_id>[\w-]+)/guidance")
     def vehicle_guidance(self, req):

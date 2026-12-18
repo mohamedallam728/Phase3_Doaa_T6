@@ -24,6 +24,7 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 1
 Plate: ABC 1234
@@ -42,6 +43,7 @@ Colour: White
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -78,6 +80,7 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 1
 Plate: DEF 5678
@@ -96,6 +99,7 @@ Colour: Red
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 1
 Plate: GHI 9012
@@ -114,6 +118,7 @@ Colour: Blue
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -150,6 +155,7 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 2
   1. ABC 1234
@@ -159,7 +165,7 @@ Number: 1
   2. Zone B (Faculty/Staff)
   3. Visitor Zone
 Number: 1
-[ok] Request prm-759bd47d sent for review
+[ok] Request prm-5752e0a4 sent for review
 
 === Member menu ===
   1. Register vehicle
@@ -171,11 +177,12 @@ Number: 1
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 3
 ID            Status   Expiry
 -----------------------------
-prm-759bd47d  PENDING  None  
+prm-5752e0a4  PENDING  None  
 
 === Member menu ===
   1. Register vehicle
@@ -187,6 +194,7 @@ prm-759bd47d  PENDING  None
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -223,6 +231,7 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 2
   1. ABC 1234
@@ -244,6 +253,7 @@ Number: 2
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -279,7 +289,7 @@ Password: admin1234
   6. Notifications
   0. Back / Logout
 Choose: 1
-  1. prm-759bd47d vehicle veh-85468aaa
+  1. prm-5752e0a4 vehicle veh-2d51d5f5
 Number: 1
 Approve? (y/n): y
 [ok] Approved
@@ -342,11 +352,12 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 9
 When          Message                                   
 --------------------------------------------------------
-18 Dec 13:15  Your permit was approved until 2027-01-31.
+18 Dec 17:07  Your permit was approved until 2027-01-31.
 
 === Member menu ===
   1. Register vehicle
@@ -358,6 +369,7 @@ When          Message
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -484,11 +496,12 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 5
 ID            Amount  Status  Due       
 ----------------------------------------
-fin-8f7e2222  100     UNPAID  2027-01-01
+fin-3daf72ed  100     UNPAID  2027-01-01
 
 === Member menu ===
   1. Register vehicle
@@ -500,9 +513,10 @@ fin-8f7e2222  100     UNPAID  2027-01-01
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 6
-  1. fin-8f7e2222 100 EGP UNPAID
+  1. fin-3daf72ed 100 EGP UNPAID
 Number: 1
 [ok] Payment CONFIRMED IP-000001
 
@@ -516,11 +530,12 @@ Number: 1
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 5
 ID            Amount  Status  Due       
 ----------------------------------------
-fin-8f7e2222  100     PAID    2027-01-01
+fin-3daf72ed  100     PAID    2027-01-01
 
 === Member menu ===
   1. Register vehicle
@@ -532,6 +547,7 @@ fin-8f7e2222  100     PAID    2027-01-01
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -568,13 +584,14 @@ Password: student123
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 8
 Valid for how many hours (max 24): 3
 Visitor name: Guest Speaker
 Phone or e-mail: 0101234567
 Visitor plate (optional): 
-[ok] QR token: hQWppHygVdBcGrkBtyTtGg
+[ok] QR token: 1AVJzQ3ryIukkw-uVflA1Q
 
 === Member menu ===
   1. Register vehicle
@@ -586,6 +603,7 @@ Visitor plate (optional):
   7. Appeal a fine
   8. Create visitor pass
   9. Notifications
+  10. Remove a vehicle
   0. Back / Logout
 Choose: 0
 
@@ -603,7 +621,7 @@ Choose: 2
   0. Back / Logout
 Choose: 3
 Gate id (G1 student, G2 staff, G3 visitor): G3
-QR token: hQWppHygVdBcGrkBtyTtGg
+QR token: 1AVJzQ3ryIukkw-uVflA1Q
   -> GRANTED 
 
 === Gate simulator ===
@@ -613,7 +631,7 @@ QR token: hQWppHygVdBcGrkBtyTtGg
   0. Back / Logout
 Choose: 3
 Gate id (G1 student, G2 staff, G3 visitor): G3
-QR token: hQWppHygVdBcGrkBtyTtGg
+QR token: 1AVJzQ3ryIukkw-uVflA1Q
   -> DENIED pass already used
 
 === Gate simulator ===
@@ -695,8 +713,8 @@ Password: admin1234
 Choose: 6
 When          Message                                                  
 -----------------------------------------------------------------------
-18 Dec 13:15  New permit request prm-759bd47d awaits review.           
-18 Dec 13:15  Gate Gate 1 opened manually by Ibrahim IT: camera failure
+18 Dec 17:07  New permit request prm-5752e0a4 awaits review.           
+18 Dec 17:07  Gate Gate 1 opened manually by Ibrahim IT: camera failure
 
 === Parking Admin ===
   1. Pending permits
@@ -808,7 +826,7 @@ Password: bad
 Choose: 1
 Email: student@campus.edu
 Password: student123
-[!] Account locked until 13:30. Try again later.
+[!] Account locked until 17:22. Try again later.
 
 === Welcome ===
   1. Login

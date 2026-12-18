@@ -75,7 +75,7 @@ class CliApp:
     # ---- menus ----
     def member_menu(self, user):
         opts = ["Register vehicle", "Request permit", "My permits", "Availability", "My fines",
-                "Pay a fine", "Appeal a fine", "Create visitor pass", "Notifications"]
+                "Pay a fine", "Appeal a fine", "Create visitor pass", "Notifications", "Remove a vehicle"]
         while (c := self.view.menu("Member menu", opts)) is not None:
             self.guarded(self._member_action, user, c)
 
@@ -114,6 +114,11 @@ class CliApp:
             v.ok(f"QR token: {vp.token}")
         elif c == 8:
             v.table(["When", "Message"], [(n.created_at.strftime("%d %b %H:%M"), n.message) for n in a.notifier.for_recipient(user.id)])
+        elif c == 9:
+            veh = self.pick(a.vehicles.vehicles_of(user), lambda x: f"{x.plate} {x.make} {x.model}".strip())
+            if veh and v.ask(f"Remove {veh.plate}? Its permit will be revoked (y/n)").lower() == "y":
+                a.vehicles.remove_vehicle(user, veh.id)
+                v.ok(f"Removed {veh.plate}")
 
     def officer_menu(self, user):
         while (c := self.view.menu("Security Officer", ["Log violation", "Availability"])) is not None:

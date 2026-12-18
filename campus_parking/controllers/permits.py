@@ -32,7 +32,7 @@ class PermitController(BaseController):
         if not zone.allows(permit_type):           # BR3: permit is tied to a zone type
             raise BusinessRuleError(f"{zone.name} does not accept {permit_type.value} permits.")
         permit = self.db.permits.add(Permit(
-            vehicle_id=vehicle_id, member_id=member.id, permit_type=permit_type,
+            vehicle_id=vehicle_id, member_id=member.id, plate=vehicle.plate, permit_type=permit_type,
             zone_id=zone_id, status=PermitStatus.PENDING, requested_at=self.clock.now()))
         for admin in self.db.users.find(lambda u: u.can(Permission.REVIEW_PERMITS)):
             self.notifier.send(admin.id, f"New permit request {permit.id} awaits review.")

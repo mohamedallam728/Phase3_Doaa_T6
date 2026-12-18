@@ -1,7 +1,7 @@
 """Extra tests beyond the 28 acceptance tests: persistence, zone/permit rule, gate state, robustness."""
 import pytest
 
-from campus_parking.exceptions import BusinessRuleError
+from campus_parking.exceptions import AccessDeniedError, BusinessRuleError
 from campus_parking.models import FineStatus, GateStatus, PaymentStatus, PermitStatus, ViolationType
 from campus_parking.persistence import Database
 
@@ -124,3 +124,50 @@ def test_demo_data_builds_and_is_consistent(tmp_path):
     assert statuses.count(PermitStatus.PENDING) == 2 and PermitStatus.SUSPENDED in statuses
     assert sum(f.status == FineStatus.OVERDUE for f in db.fines.all()) == 3
     assert [a.status for a in db.appeals.all()] == [AppealStatus.PENDING]
+
+
+# ---------------------------------------------------------------- removing a vehicle (sold car)
+def test_removing_a_sold_car_frees_a_place_for_a_new_one(env):
+    env.vehicle(plate="AAA 111")
+    old = env.vehicle(plate="BBB 222")
+    with pytest.raises(BusinessRuleError, match="Vehicle limit reached"):
+        env.vehicle(plate="CCC 333")
+    env.app.vehicles.remove_vehicle(env.student, old.id)
+    env.vehicle(plate="CCC 333")
+    assert sorted(v.plate for v in env.app.vehicles.vehicles_of(env.student)) == ["AAA 111", "CCC 333"]
+    assert "BBB 222 was removed" in env.app.notifier.for_recipient(env.student.id)[-1].message
+
+
+def test_removed_car_loses_its_permit_and_no_longer_opens_the_gate(env):
+    veh, permit = env.active_permit()
+    pending_car = env.vehicle(plate="PND 1")
+    pending = env.app.permits.request_permit(env.student, pending_car.id, "zone-a")
+    env.app.vehicles.remove_vehicle(env.student, veh.id)
+    env.app.vehicles.remove_vehicle(env.student, pending_car.id)
+    assert (permit.status, pending.status) == (PermitStatus.REVOKED, PermitStatus.REVOKED)
+    assert permit.plate == "ABC 1234"                       # history still shows which car it was
+    assert env.app.permits.pending(env.admin) == []         # withdrawn request leaves the admin queue
+    assert env.app.access.process_entry("ABC 1234", env.gate)[1] == "unrecognized"
+    env.vehicle(env.staff, "ABC 1234")                      # the new owner can register the plate
+
+
+def test_vehicle_removal_rules(env):
+    veh, _ = env.active_permit()
+    with pytest.raises(BusinessRuleError, match="another member"):
+        env.app.vehicles.remove_vehicle(env.staff, veh.id)
+    with pytest.raises(AccessDeniedError):
+        env.app.vehicles.remove_vehicle(env.security, veh.id)
+    env.app.access.process_entry("ABC 1234", env.gate)
+    with pytest.raises(BusinessRuleError, match="parked on campus"):
+        env.app.vehicles.remove_vehicle(env.student, veh.id)
+    env.app.access.process_exit("ABC 1234", env.gate)
+    env.app.vehicles.remove_vehicle(env.student, veh.id)
+    assert env.zone_a.occupied == 0
+
+
+def test_fines_stay_with_the_member_after_the_car_is_removed(env):
+    veh = env.vehicle()
+    _, fine = env.app.violations.log_violation(env.security, "ABC 1234", ViolationType.WRONG_ZONE, "p.jpg")
+    env.app.vehicles.remove_vehicle(env.student, veh.id)
+    assert [f.id for f in env.app.violations.fines_of(env.student)] == [fine.id]
+    assert env.app.payments.pay_fine(env.student, fine.id).status == PaymentStatus.CONFIRMED

@@ -15,7 +15,7 @@ python -m campus_parking.web # web interface at http://127.0.0.1:8000 (same data
 python -m campus_parking.web --demo   # same, on a freshly built sample data set
 python demo.py               # non-interactive walk-through
 pip install -r requirements.txt
-pytest                       # 28 acceptance tests (AT-1.1 ... AT-11.2) + 11 extra tests + 12 web API tests
+pytest                       # 28 acceptance tests (AT-1.1 ... AT-11.2) + 15 extra tests + 13 web API tests
 ```
 
 Demo accounts (created on first run, data saved to `campus_parking_data.json`):
@@ -80,6 +80,14 @@ The views stay written once, in English: `static/i18n.js` holds an Arabic dictio
 patterns for texts with values (names, numbers, dates, server messages), and `h()` in `static/app.js` passes
 every text node through `tr()`. Data typed by users (names, plates, reasons) is shown as typed. Plates,
 tokens, the gate animation and the bay map stay left-to-right.
+
+## Removing a vehicle
+A member who sold or replaced a car can remove it, which frees one of the two vehicle places (BR1):
+**Remove** next to the car on the website's *Vehicles* page, or option **10. Remove a vehicle** in the console member menu.
+`VehicleController.remove_vehicle()` only lets the owner remove a car, refuses while the car is parked on campus
+(it must exit through a gate first, so occupancy stays correct), revokes its permits or pending request (the plate no
+longer opens a gate) and keeps fines and violations on the member's account. The plate can then be registered by
+its new owner.
 
 ## Parking presence and guidance (added in the web phase)
 - A vehicle that is inside cannot enter again (`already inside`), and an exit frees a space only once

@@ -226,3 +226,19 @@ def test_gate_returns_guidance_and_blocks_double_entry(api):
     Client(api).login("staff@campus.edu", "staff1234").get(
         f"/vehicles/{vehicle['id']}/guidance", expect=409)        # someone else's car
     assert gate.post("/gate/exit", {"plate": "ABC 1234", "gate_id": "G1"})["guidance"] is None
+
+
+def test_member_can_remove_a_vehicle(api):
+    student, admin = as_student(api), as_admin(api)
+    first = student.post("/vehicles", {"plate": "AAA 111"})["vehicle"]
+    student.post("/vehicles", {"plate": "BBB 222"})
+    student.post("/vehicles", {"plate": "CCC 333"}, expect=409)            # limit of 2
+    permit = student.post("/permits", {"vehicle_id": first["id"], "zone_id": "zone-a"})["permit"]
+    Client(api).login("staff@campus.edu", "staff1234").post(f"/vehicles/{first['id']}/remove", expect=409)
+    assert student.post(f"/vehicles/{first['id']}/remove")["removed"]["plate"] == "AAA 111"
+    student.post(f"/vehicles/{first['id']}/remove", expect=404)            # already gone
+    student.post("/vehicles", {"plate": "CCC 333"})                        # place freed
+    assert sorted(v["plate"] for v in student.get("/vehicles")["vehicles"]) == ["BBB 222", "CCC 333"]
+    history = student.get("/permits")["permits"]
+    assert [(p["id"], p["status"], p["plate"]) for p in history] == [(permit["id"], "REVOKED", "AAA 111")]
+    assert admin.get("/admin/permits/pending")["permits"] == []
